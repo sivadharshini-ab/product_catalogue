@@ -1,0 +1,28 @@
+<div class="container">
+  <button class="back-btn" ng-click="goBack()">← Back</button>
+
+  <div ng-if="selectedProduct" class="product-detail">
+    <img ng-src="{{selectedProduct.image}}" alt="{{selectedProduct.name}}">
+    <div class="info">
+      <h2>{{selectedProduct.name}}</h2>
+      <p><b>Category:</b> {{selectedProduct.category}}</p>
+
+      <!-- Variety selector, only if varieties exist -->
+      <div ng-if="selectedProduct.varieties && selectedProduct.varieties.length > 0">
+        <label for="varietySelect"><b>Select Variety:</b></label>
+        <select id="varietySelect" ng-model="selectedVariety" ng-options="variety as getVarietyLabel(variety) for variety in selectedProduct.varieties">
+        </select>
+      </div>
+
+      <!-- Show price based on selected variety or default price -->
+      <p><b>Price:</b> ₹{{selectedVariety.price || selectedProduct.price}}</p>
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Add details here.</p>
+    </div>
+  </div>
+
+  <div ng-if="!selectedProduct">
+    <p>Product not found.</p>
+    <button ng-click="goBack()">Go Back</button>
+  </div>
+</div>
